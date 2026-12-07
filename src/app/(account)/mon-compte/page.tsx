@@ -1,9 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { AccountLoadingSkeleton } from "@/components/shared/loading-skeletons";
 import { MsApiError } from "@/lib/ms-api";
 import type { MeResponse } from "@/lib/types";
 import { authApi } from "@/services/authApi";
@@ -46,7 +48,7 @@ export default function MonComptePage() {
   }
 
   if (!me && !error) {
-    return <p className="text-sm text-[var(--ela-muted)]">Chargement du profil…</p>;
+    return <AccountLoadingSkeleton />;
   }
 
   return (
@@ -94,7 +96,14 @@ export default function MonComptePage() {
         {error ? <p className="text-sm text-red-700">{error}</p> : null}
         {success ? <p className="text-sm text-emerald-700">{success}</p> : null}
         <Button type="submit" variant="champagne" disabled={loading}>
-          {loading ? "Enregistrement…" : "Enregistrer"}
+          {loading ? (
+            <>
+              <Loader2 className="h-4 w-4 animate-spin" />
+              Enregistrement…
+            </>
+          ) : (
+            "Enregistrer"
+          )}
         </Button>
       </form>
     </div>

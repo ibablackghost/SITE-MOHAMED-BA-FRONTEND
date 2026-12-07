@@ -2,7 +2,6 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { DetailShell } from "@/components/catalog/detail-shell";
 import { Button } from "@/components/ui/button";
-import { formatXof } from "@/lib/currency";
 import { getEvent } from "@/services/eventApi";
 
 type Props = { params: Promise<{ id: string }> };
@@ -33,11 +32,8 @@ export default async function EventDetailPage({ params }: Props) {
         id={item.id}
         title={item.title}
         location={item.category}
-        priceLabel={
-          item.priceFrom != null
-            ? `À partir de ${formatXof(item.priceFrom)}`
-            : "Sur devis"
-        }
+        priceLabel="Sur devis"
+        quoteOnly
         description={item.description}
         images={images}
         isDemo={isDemo}

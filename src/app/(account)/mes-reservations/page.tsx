@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/shared/empty-state";
+import { AccountLoadingSkeleton } from "@/components/shared/loading-skeletons";
 import { formatXof } from "@/lib/currency";
 import { MsApiError } from "@/lib/ms-api";
 import type { BookingSummary } from "@/lib/types";
@@ -32,7 +33,9 @@ export default function MesReservationsPage() {
         vous répond sous 24–48h.
       </p>
       {loading ? (
-        <p className="mt-8 text-sm text-[var(--ela-muted)]">Chargement…</p>
+        <div className="mt-8">
+          <AccountLoadingSkeleton />
+        </div>
       ) : error ? (
         <p className="mt-8 text-sm text-red-700">{error}</p>
       ) : bookings.length === 0 ? (

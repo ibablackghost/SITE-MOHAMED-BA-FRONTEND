@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -66,7 +67,14 @@ export default function InscriptionPage() {
         </div>
         {error ? <p className="text-sm text-red-700">{error}</p> : null}
         <Button type="submit" variant="champagne" className="w-full" disabled={loading}>
-          Créer mon compte
+          {loading ? (
+            <>
+              <Loader2 className="h-4 w-4 animate-spin" />
+              Création du compte…
+            </>
+          ) : (
+            "Créer mon compte"
+          )}
         </Button>
       </form>
       <p className="mt-6 text-center text-sm text-[var(--ela-muted)]">

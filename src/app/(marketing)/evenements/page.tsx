@@ -1,5 +1,4 @@
 import { CatalogPage } from "@/components/catalog/catalog-page";
-import { formatXof } from "@/lib/currency";
 import { listEvents } from "@/services/eventApi";
 
 export const metadata = {
@@ -96,9 +95,8 @@ export default async function EvenementsPage() {
         amenities: event.includes?.length
           ? event.includes
           : ["Décoration", "Traiteur", "Coordination"],
-        price:
-          event.priceFrom != null ? formatXof(event.priceFrom) : "Sur devis",
-        priceNote: event.priceFrom != null ? "À partir de" : "Tarification",
+        price: "Sur devis",
+        priceNote: "Tarification",
         imageUrl: event.imageUrl,
         badge:
           i === 0
@@ -113,6 +111,7 @@ export default async function EvenementsPage() {
         ctaLabel: "Demander un devis",
       }))}
       isDemo={isDemo}
+      hidePriceSort
       emptyTitle="Aucune formule trouvée"
       ctaTitle="Parlons de votre événement"
       ctaBody="Partagez la date, le lieu et l'ambiance souhaitée — nous préparons une proposition complète."

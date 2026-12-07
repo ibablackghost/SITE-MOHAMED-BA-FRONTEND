@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -121,7 +122,9 @@ export function DemandForm({
         {serviceType === "event" ? "Demande de devis" : "Votre demande"}
       </h3>
       <p className="mt-1 text-sm text-[var(--ela-muted)]">
-        Tarif indicatif sur la fiche — réponse et devis par l&apos;équipe ELA.
+        {serviceType === "event"
+          ? "Pas de tarif public — l'équipe ELA établit un devis selon votre brief."
+          : "Tarif indicatif sur la fiche — réponse et devis par l'équipe ELA."}
       </p>
 
       <div className="mt-5 grid gap-4 sm:grid-cols-2">
@@ -343,7 +346,14 @@ export function DemandForm({
       ) : null}
 
       <Button type="submit" className="mt-5 w-full" disabled={loading}>
-        {loading ? "Envoi…" : ctaLabel}
+        {loading ? (
+          <>
+            <Loader2 className="h-4 w-4 animate-spin" />
+            Envoi en cours…
+          </>
+        ) : (
+          ctaLabel
+        )}
       </Button>
     </form>
   );

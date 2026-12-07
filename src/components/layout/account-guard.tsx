@@ -19,8 +19,12 @@ export function AccountGuard({ children }: { children: React.ReactNode }) {
 
   if (!ready) {
     return (
-      <div className="py-20 text-center text-sm text-[var(--ela-muted)]">
-        Vérification de la session…
+      <div className="flex min-h-[40vh] flex-col items-center justify-center gap-4 py-16">
+        <div className="relative h-11 w-11">
+          <div className="absolute inset-0 rounded-full border-2 border-[var(--ela-border)]" />
+          <div className="absolute inset-0 animate-spin rounded-full border-2 border-transparent border-t-[var(--ela-gold)]" />
+        </div>
+        <p className="text-sm text-[var(--ela-muted)]">Vérification de la session…</p>
       </div>
     );
   }

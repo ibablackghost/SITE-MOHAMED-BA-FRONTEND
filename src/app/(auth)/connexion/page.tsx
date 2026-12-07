@@ -3,9 +3,11 @@
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useState } from "react";
+import { Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { PageSpinner } from "@/components/shared/loading-skeletons";
 import { MsApiError } from "@/lib/ms-api";
 import { authApi } from "@/services/authApi";
 
@@ -46,7 +48,14 @@ function ConnexionForm() {
       </div>
       {error ? <p className="text-sm text-red-700">{error}</p> : null}
       <Button type="submit" variant="champagne" className="w-full" disabled={loading}>
-        Se connecter
+        {loading ? (
+          <>
+            <Loader2 className="h-4 w-4 animate-spin" />
+            Connexion…
+          </>
+        ) : (
+          "Se connecter"
+        )}
       </Button>
     </form>
   );
@@ -59,7 +68,7 @@ export default function ConnexionPage() {
       <p className="mt-2 text-sm text-[var(--ela-muted)]">
         Accédez à votre espace client ELA.
       </p>
-      <Suspense fallback={<p className="mt-8 text-sm">Chargement…</p>}>
+      <Suspense fallback={<PageSpinner label="Chargement…" />}>
         <ConnexionForm />
       </Suspense>
       <p className="mt-4 text-center text-sm">

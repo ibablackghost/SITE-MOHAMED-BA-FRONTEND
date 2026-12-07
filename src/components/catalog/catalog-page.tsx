@@ -31,6 +31,7 @@ type Props = {
   ctaBody: string;
   ctaHref?: string;
   ctaLabel?: string;
+  hidePriceSort?: boolean;
 };
 
 export function CatalogPage({
@@ -49,6 +50,7 @@ export function CatalogPage({
   ctaBody,
   ctaHref = "/devis",
   ctaLabel = "Parler à un conseiller",
+  hidePriceSort = false,
 }: Props) {
   return (
     <div className="bg-white">
@@ -90,6 +92,7 @@ export function CatalogPage({
         searchPlaceholder={searchPlaceholder}
         filterGroups={filterGroups}
         destinations={destinations}
+        hidePriceSort={hidePriceSort}
       />
 
       <section className="bg-[var(--ela-black)] py-14 text-white sm:py-16">

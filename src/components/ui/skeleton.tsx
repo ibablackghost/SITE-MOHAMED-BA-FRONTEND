@@ -3,7 +3,10 @@
 function Skeleton({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
   return (
     <div
-      className={cn("animate-pulse bg-[var(--ela-border)]", className)}
+      className={cn(
+        "animate-pulse rounded-md bg-[var(--ela-soft)] ring-1 ring-[var(--ela-border)]",
+        className
+      )}
       {...props}
     />
   );

@@ -25,6 +25,8 @@ type Props = {
   catalogLabel: string;
   rating?: number;
   reviews?: number;
+  /** Events = devis only, no displayed price */
+  quoteOnly?: boolean;
 };
 
 export function DetailShell({
@@ -43,6 +45,7 @@ export function DetailShell({
   catalogLabel,
   rating = 4.8,
   reviews = 86,
+  quoteOnly = false,
 }: Props) {
   const gallery = images.length
     ? images
@@ -152,11 +155,17 @@ export function DetailShell({
               <h2 className="text-xl font-semibold">Aperçu</h2>
               <p className="mt-3 leading-relaxed text-[var(--ela-muted)]">
                 {description ??
-                  "Prestation premium sélectionnée par ELA Conciergerie. Disponibilités et tarifs confirmés via notre API."}
+                  (quoteOnly
+                    ? "Formule sur mesure orchestrée par ELA Conciergerie. Chaque projet fait l'objet d'un devis personnalisé."
+                    : "Prestation premium sélectionnée par ELA Conciergerie. Disponibilités et tarifs confirmés sur demande.")}
               </p>
-              <p className="mt-4 text-lg font-semibold text-[var(--ela-gold)]">{priceLabel}</p>
+              <p className="mt-4 text-lg font-semibold text-[var(--ela-gold)]">
+                {quoteOnly ? "Sur devis" : priceLabel}
+              </p>
               <p className="mt-1 text-xs text-[var(--ela-muted)]">
-                Tarif indicatif — devis sur demande
+                {quoteOnly
+                  ? "Proposition personnalisée sous 48h — aucun tarif public"
+                  : "Tarif indicatif — devis sur demande"}
               </p>
               <WhatsAppButton
                 className="mt-4"
@@ -215,7 +224,9 @@ export function DetailShell({
 
           <aside id="booking" className="lg:sticky lg:top-20 lg:self-start">
             <div className="mb-3 rounded-xl border border-[var(--ela-gold)]/40 bg-[var(--ela-gold-soft)] px-4 py-3 text-sm text-[var(--ela-black)]">
-              Tarif indicatif — envoyez votre demande, l&apos;équipe ELA vous répond avec un devis.
+              {quoteOnly
+                ? "Chaque événement est unique — envoyez votre brief, nous préparons un devis sous 48h."
+                : "Tarif indicatif — envoyez votre demande, l'équipe ELA vous répond avec un devis."}
             </div>
             <DemandForm
               serviceType={serviceType}

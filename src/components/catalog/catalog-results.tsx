@@ -29,6 +29,7 @@ type Props = {
   searchPlaceholder?: string;
   filterGroups: FilterGroup[];
   destinations?: string[];
+  hidePriceSort?: boolean;
 };
 
 export function CatalogResults({
@@ -39,6 +40,7 @@ export function CatalogResults({
   searchPlaceholder = "Rechercher par nom…",
   filterGroups,
   destinations = [],
+  hidePriceSort = false,
 }: Props) {
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState<"top" | "price-asc" | "price-desc">("top");
@@ -244,8 +246,12 @@ export function CatalogResults({
                   className="h-9 appearance-none rounded-lg border border-[var(--ela-border)] bg-[var(--ela-gold-soft)] py-1.5 pl-3 pr-9 text-sm font-medium text-[var(--ela-black)] outline-none"
                 >
                   <option value="top">Meilleures offres</option>
-                  <option value="price-asc">Prix croissant</option>
-                  <option value="price-desc">Prix décroissant</option>
+                  {!hidePriceSort ? (
+                    <>
+                      <option value="price-asc">Prix croissant</option>
+                      <option value="price-desc">Prix décroissant</option>
+                    </>
+                  ) : null}
                 </select>
                 <ArrowUpDown className="pointer-events-none absolute right-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[var(--ela-muted)]" />
               </div>
