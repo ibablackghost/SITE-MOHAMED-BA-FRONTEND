@@ -1,0 +1,108 @@
+import type { UiVilla } from "@/lib/types";
+
+export const demoVillas: UiVilla[] = [
+  {
+    id: 9101,
+    title: "Villa Almadies Horizon",
+    location: "Almadies, Dakar",
+    bedrooms: 5,
+    capacity: 10,
+    pricePerNight: 450000,
+    currency: "XOF",
+    imageUrl:
+      "https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=1200&q=80",
+    amenities: ["Piscine", "Vue océan", "Wi-Fi", "Chef à domicile"],
+    description: "Résidence contemporaine face à l'Atlantique, service conciergerie inclus.",
+  },
+  {
+    id: 9102,
+    title: "Résidence Saly Palmiers",
+    location: "Saly",
+    bedrooms: 4,
+    capacity: 8,
+    pricePerNight: 320000,
+    currency: "XOF",
+    imageUrl:
+      "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1200&q=80",
+    amenities: ["Piscine", "Jardin", "Climatisation", "Sécurité 24/7"],
+    description: "Villa familiale haut de gamme à quelques minutes de la plage.",
+  },
+  {
+    id: 9103,
+    title: "Maison Cap Skirring",
+    location: "Cap Skirring",
+    bedrooms: 6,
+    capacity: 12,
+    pricePerNight: 380000,
+    currency: "XOF",
+    imageUrl:
+      "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1200&q=80",
+    amenities: ["Plage privée", "Terrasse", "Barbecue"],
+    description: "Échappée luxe en Casamance, idéale pour séjours prolongés.",
+  },
+  {
+    id: 9104,
+    title: "Villa Ngor Lagoon",
+    location: "Ngor, Dakar",
+    bedrooms: 3,
+    capacity: 6,
+    pricePerNight: 280000,
+    currency: "XOF",
+    imageUrl:
+      "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1200&q=80",
+    amenities: ["Vue mer", "Wi-Fi", "Climatisation", "Terrasse"],
+    description: "Adresse calme près de la plage de Ngor, parfait week-end en couple.",
+  },
+  {
+    id: 9105,
+    title: "Domaine Somone Bay",
+    location: "Somone",
+    bedrooms: 5,
+    capacity: 10,
+    pricePerNight: 360000,
+    currency: "XOF",
+    imageUrl:
+      "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=1200&q=80",
+    amenities: ["Piscine", "Jardin", "Sécurité 24/7", "Wi-Fi"],
+    description: "Grande villa familiale face à la baie, idéale pour réunions privées.",
+  },
+  {
+    id: 9106,
+    title: "Penthouse Plateau Vue",
+    location: "Dakar",
+    bedrooms: 2,
+    capacity: 4,
+    pricePerNight: 210000,
+    currency: "XOF",
+    imageUrl:
+      "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=1200&q=80",
+    amenities: ["Vue ville", "Wi-Fi", "Climatisation", "Ascenseur"],
+    description: "Appartement design au Plateau, proche des restaurants et affaires.",
+  },
+  {
+    id: 9107,
+    title: "Villa Les Mamelles",
+    location: "Almadies, Dakar",
+    bedrooms: 4,
+    capacity: 8,
+    pricePerNight: 340000,
+    currency: "XOF",
+    imageUrl:
+      "https://images.unsplash.com/photo-1600047509807-ba8f99d2cd00?w=1200&q=80",
+    amenities: ["Piscine", "Chef à domicile", "Wi-Fi", "Parking"],
+    description: "Villa contemporaine avec piscine à débordement et staff sur demande.",
+  },
+  {
+    id: 9108,
+    title: "Résidence Saly Golf",
+    location: "Saly",
+    bedrooms: 3,
+    capacity: 6,
+    pricePerNight: 260000,
+    currency: "XOF",
+    imageUrl:
+      "https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=1200&q=80",
+    amenities: ["Piscine", "Jardin", "Wi-Fi", "Climatisation"],
+    description: "Maison lumineuse proche du golf et des restaurants de Saly.",
+  },
+];
