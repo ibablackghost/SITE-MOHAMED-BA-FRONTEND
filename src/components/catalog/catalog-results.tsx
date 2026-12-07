@@ -11,6 +11,7 @@ import { EmptyState } from "@/components/shared/empty-state";
 import { DemoDataBadge } from "@/components/shared/demo-data-badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { matchesDestination } from "@/lib/geo";
 import { cn } from "@/lib/utils";
 
 const PAGE_SIZE = 5;
@@ -70,8 +71,23 @@ export function CatalogResults({
     }
 
     // Soft client filters: match if any selected amenity/tag appears in item
-    const active = Object.values(selected).flat();
-    if (active.length) {
+    // Destination uses geo-aware matching (Dakar inclut Almadies, Ngor, etc.)
+    const destSelected = selected.Destination || [];
+    const otherGroups = Object.entries(selected).filter(
+      ([key]) => key !== "Destination"
+    );
+    const otherActive = otherGroups.flatMap(([, opts]) => opts);
+
+    if (destSelected.length) {
+      list = list.filter((i) => {
+        const hay = [i.location, i.subtitle, i.detail, i.title]
+          .filter(Boolean)
+          .join(" ");
+        return destSelected.some((d) => matchesDestination(hay, d));
+      });
+    }
+
+    if (otherActive.length) {
       list = list.filter((i) => {
         const hay = [
           i.badge,
@@ -83,7 +99,7 @@ export function CatalogResults({
           .filter(Boolean)
           .join(" ")
           .toLowerCase();
-        return active.some((opt) => hay.includes(opt.toLowerCase()));
+        return otherActive.some((opt) => hay.includes(opt.toLowerCase()));
       });
     }
 

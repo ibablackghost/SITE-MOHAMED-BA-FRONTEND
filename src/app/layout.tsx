@@ -1,9 +1,15 @@
 import type { Metadata } from "next";
-import { Jost } from "next/font/google";
+import { Jost, Source_Serif_4 } from "next/font/google";
 import "./globals.css";
 
 const jost = Jost({
   variable: "--font-jost",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+const sourceSerif = Source_Serif_4({
+  variable: "--font-serif",
   subsets: ["latin"],
   display: "swap",
 });
@@ -23,8 +29,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="fr" className={`${jost.variable} h-full antialiased`}>
-      <body className="min-h-full flex flex-col bg-white text-[var(--ela-black)] font-sans">
+    <html
+      lang="fr"
+      className={`${jost.variable} ${sourceSerif.variable} h-full antialiased`}
+    >
+      <body className="flex min-h-full flex-col bg-white font-sans text-[var(--ela-black)]">
         {children}
       </body>
     </html>

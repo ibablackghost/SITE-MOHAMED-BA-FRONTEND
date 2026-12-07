@@ -51,7 +51,10 @@ export default function MonComptePage() {
 
   return (
     <div>
-      <h1 className="text-3xl">Mon profil</h1>
+      <h1 className="text-3xl font-semibold tracking-tight">Mon profil</h1>
+      <p className="mt-2 text-sm text-[var(--ela-muted)]">
+        Ces informations sont utilisées pour vos demandes de devis ELA.
+      </p>
       <form onSubmit={onSubmit} className="mt-8 max-w-lg space-y-4">
         <div className="grid gap-4 sm:grid-cols-2">
           <div className="space-y-1.5">
@@ -91,7 +94,7 @@ export default function MonComptePage() {
         {error ? <p className="text-sm text-red-700">{error}</p> : null}
         {success ? <p className="text-sm text-emerald-700">{success}</p> : null}
         <Button type="submit" variant="champagne" disabled={loading}>
-          Enregistrer
+          {loading ? "Enregistrement…" : "Enregistrer"}
         </Button>
       </form>
     </div>

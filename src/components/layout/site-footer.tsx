@@ -42,6 +42,16 @@ export function SiteFooter() {
                 Transferts
               </Link>
             </li>
+            <li>
+              <Link href="/actualites" className="hover:text-[var(--ela-gold)]">
+                Actualités
+              </Link>
+            </li>
+            <li>
+              <Link href="/projets" className="hover:text-[var(--ela-gold)]">
+                Projets réalisés
+              </Link>
+            </li>
           </ul>
         </div>
 
@@ -49,18 +59,13 @@ export function SiteFooter() {
           <p className="text-sm font-semibold">Compte</p>
           <ul className="mt-4 space-y-2 text-sm text-white/70">
             <li>
-              <Link href="/connexion" className="hover:text-[var(--ela-gold)]">
-                Connexion
-              </Link>
-            </li>
-            <li>
-              <Link href="/inscription" className="hover:text-[var(--ela-gold)]">
-                Inscription
+              <Link href="/mon-compte" className="hover:text-[var(--ela-gold)]">
+                Mon compte
               </Link>
             </li>
             <li>
               <Link href="/mes-reservations" className="hover:text-[var(--ela-gold)]">
-                Mes réservations
+                Mes demandes
               </Link>
             </li>
             <li>

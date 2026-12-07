@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, UserRound } from "lucide-react";
+import { Menu } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Sheet,
@@ -19,6 +19,8 @@ const NAV = [
   { href: "/villas", label: "Villas" },
   { href: "/evenements", label: "Événements" },
   { href: "/transferts", label: "Transferts" },
+  { href: "/actualites", label: "Actualités" },
+  { href: "/projets", label: "Projets" },
 ];
 
 export function SiteHeader() {
@@ -40,13 +42,13 @@ export function SiteHeader() {
           <span className="text-xl font-semibold tracking-tight">ELA</span>
         </Link>
 
-        <nav className="hidden items-center gap-7 lg:flex">
+        <nav className="hidden items-center gap-4 xl:gap-5 lg:flex">
           {NAV.map((item) => (
             <Link
               key={item.href}
               href={item.href}
               className={cn(
-                "relative pb-1 text-[15px] font-medium text-white/85 transition hover:text-white",
+                "relative pb-1 text-sm font-medium text-white/85 transition hover:text-white",
                 pathname === item.href &&
                   "text-white after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:bg-[var(--ela-gold)]"
               )}
@@ -68,17 +70,6 @@ export function SiteHeader() {
           <Button asChild variant="solidLight" size="sm" className="hidden md:inline-flex">
             <Link href="/devis">Devenir partenaire</Link>
           </Button>
-          <Button asChild variant="outline" size="sm" className="hidden sm:inline-flex">
-            <Link href="/connexion">Connexion / Inscription</Link>
-          </Button>
-
-          <Link
-            href="/mon-compte"
-            aria-label="Compte"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/40 text-white hover:bg-white/10"
-          >
-            <UserRound className="h-5 w-5" />
-          </Link>
 
           <Sheet>
             <SheetTrigger asChild>
@@ -105,11 +96,8 @@ export function SiteHeader() {
                     {item.label}
                   </Link>
                 ))}
-                <Link href="/connexion" className="text-lg text-[var(--ela-muted)]">
-                  Connexion
-                </Link>
                 <Button asChild className="mt-2">
-                  <Link href="/#reserver">Réserver</Link>
+                  <Link href="/devis">Devenir partenaire</Link>
                 </Button>
               </nav>
             </SheetContent>

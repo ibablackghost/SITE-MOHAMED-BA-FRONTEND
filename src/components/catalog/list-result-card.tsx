@@ -1,7 +1,7 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Heart, MapPin, Star } from "lucide-react";
 import { DemoDataBadge } from "@/components/shared/demo-data-badge";
+import { SafeImage } from "@/components/shared/safe-image";
 import { Button } from "@/components/ui/button";
 
 export type ListResultItem = {
@@ -49,15 +49,13 @@ export function ListResultCard({
         {/* Image */}
         <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-[var(--ela-soft)] lg:aspect-auto lg:min-h-[210px]">
           <Link href={href} className="absolute inset-0 block">
-            {imageUrl ? (
-              <Image
-                src={imageUrl}
-                alt={title}
-                fill
-                className="object-cover transition duration-500 hover:scale-[1.03]"
-                sizes="(max-width:1024px) 100vw, 260px"
-              />
-            ) : null}
+            <SafeImage
+              src={imageUrl}
+              alt={title}
+              fill
+              className="object-cover transition duration-500 hover:scale-[1.03]"
+              sizes="(max-width:1024px) 100vw, 260px"
+            />
           </Link>
           {badge ? (
             <span className="absolute left-3 top-3 rounded-md bg-[var(--ela-black)] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide text-white">

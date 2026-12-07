@@ -1,7 +1,7 @@
-import Image from "next/image";
 import Link from "next/link";
 import { Heart } from "lucide-react";
 import { DemoDataBadge } from "@/components/shared/demo-data-badge";
+import { SafeImage } from "@/components/shared/safe-image";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 
@@ -45,15 +45,13 @@ export function ListingCard({
     <article className="group">
       <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-[var(--ela-soft)] shadow-[0_8px_24px_rgba(17,17,17,0.06)]">
         <Link href={href} className="absolute inset-0 block">
-          {imageUrl ? (
-            <Image
-              src={imageUrl}
-              alt={title}
-              fill
-              className="object-cover transition duration-700 ease-out group-hover:scale-[1.04]"
-              sizes="(max-width:768px) 100vw, 25vw"
-            />
-          ) : null}
+          <SafeImage
+            src={imageUrl}
+            alt={title}
+            fill
+            className="object-cover transition duration-700 ease-out group-hover:scale-[1.04]"
+            sizes="(max-width:768px) 100vw, 25vw"
+          />
           <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-black/10 opacity-80" />
         </Link>
 

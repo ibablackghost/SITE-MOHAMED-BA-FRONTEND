@@ -27,7 +27,7 @@ export default function InscriptionPage() {
         last_name: String(fd.get("last_name") || ""),
         phone: String(fd.get("phone") || ""),
       });
-      router.push("/mes-reservations");
+      router.replace("/mon-compte");
     } catch (err) {
       setError(err instanceof MsApiError ? err.message : "Inscription impossible");
     } finally {
@@ -37,9 +37,9 @@ export default function InscriptionPage() {
 
   return (
     <>
-      <h1 className="text-3xl">Créer un compte</h1>
+      <h1 className="text-3xl font-semibold tracking-tight">Créer un compte</h1>
       <p className="mt-2 text-sm text-[var(--ela-muted)]">
-        Accédez à vos réservations ELA Conciergerie.
+        Suivez vos demandes et votre profil ELA Conciergerie.
       </p>
       <form onSubmit={onSubmit} className="mt-8 space-y-4">
         <div className="grid gap-4 sm:grid-cols-2">

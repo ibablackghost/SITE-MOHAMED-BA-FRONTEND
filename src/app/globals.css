@@ -26,6 +26,11 @@
   --color-ela-soft: var(--ela-soft);
   --color-ela-ivory: var(--ela-ivory);
   --font-sans: var(--font-jost);
+  --font-serif: var(--font-serif);
+}
+
+.font-serif {
+  font-family: var(--font-serif), "Source Serif 4", Georgia, serif;
 }
 
 body {

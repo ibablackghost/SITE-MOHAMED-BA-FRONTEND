@@ -69,7 +69,7 @@ export const demoVillas: UiVilla[] = [
   {
     id: 9106,
     title: "Penthouse Plateau Vue",
-    location: "Dakar",
+    location: "Plateau, Dakar",
     bedrooms: 2,
     capacity: 4,
     pricePerNight: 210000,
@@ -88,7 +88,7 @@ export const demoVillas: UiVilla[] = [
     pricePerNight: 340000,
     currency: "XOF",
     imageUrl:
-      "https://images.unsplash.com/photo-1600047509807-ba8f99d2cd00?w=1200&q=80",
+      "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1200&q=80",
     amenities: ["Piscine", "Chef à domicile", "Wi-Fi", "Parking"],
     description: "Villa contemporaine avec piscine à débordement et staff sur demande.",
   },

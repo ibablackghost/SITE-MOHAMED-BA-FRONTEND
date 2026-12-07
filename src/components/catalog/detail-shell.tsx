@@ -1,10 +1,10 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { Heart, Share2 } from "lucide-react";
-import { BookingWidget } from "@/components/booking/booking-widget";
+import { DemandForm } from "@/components/demande/demand-form";
 import { DemoDataBadge } from "@/components/shared/demo-data-badge";
+import { SafeImage } from "@/components/shared/safe-image";
 import { WhatsAppButton } from "@/components/shared/whatsapp-button";
 import { Button } from "@/components/ui/button";
 import type { ServiceType } from "@/lib/types";
@@ -55,7 +55,7 @@ export function DetailShell({
         <div className="container-ela flex h-14 items-center gap-6 overflow-x-auto text-sm">
           {[
             { href: "#overview", label: "Aperçu" },
-            { href: "#booking", label: "Réservation" },
+            { href: "#booking", label: "Demande" },
             { href: "#facilities", label: "Équipements" },
             { href: "#reviews", label: "Avis" },
           ].map((t) => (
@@ -68,7 +68,7 @@ export function DetailShell({
             </a>
           ))}
           <Button asChild size="sm" className="ml-auto shrink-0">
-            <a href="#booking">Réserver</a>
+            <a href="#booking">Demander</a>
           </Button>
         </div>
       </div>
@@ -125,7 +125,7 @@ export function DetailShell({
         {/* Gallery grid GoTrip-style */}
         <div className="mt-6 grid gap-2 sm:grid-cols-4 sm:grid-rows-2 sm:gap-3">
           <div className="relative aspect-[4/3] overflow-hidden rounded-xl sm:col-span-2 sm:row-span-2 sm:aspect-auto sm:min-h-[420px]">
-            <Image src={gallery[0]} alt={title} fill className="object-cover" sizes="60vw" priority />
+            <SafeImage src={gallery[0]} alt={title} fill className="object-cover" sizes="60vw" priority />
           </div>
           {(gallery[1] ? gallery.slice(1, 5) : [gallery[0], gallery[0], gallery[0], gallery[0]]).map(
             (src, i) => (
@@ -133,7 +133,7 @@ export function DetailShell({
                 key={`${src}-${i}`}
                 className="relative hidden aspect-[4/3] overflow-hidden rounded-xl sm:block"
               >
-                <Image src={src} alt="" fill className="object-cover" sizes="25vw" />
+                <SafeImage src={src} alt="" fill className="object-cover" sizes="25vw" />
                 {i === 3 ? (
                   <div className="absolute inset-0 flex items-end justify-end bg-black/25 p-3">
                     <span className="rounded-lg bg-white px-3 py-2 text-xs font-semibold text-[var(--ela-black)]">
@@ -155,6 +155,9 @@ export function DetailShell({
                   "Prestation premium sélectionnée par ELA Conciergerie. Disponibilités et tarifs confirmés via notre API."}
               </p>
               <p className="mt-4 text-lg font-semibold text-[var(--ela-gold)]">{priceLabel}</p>
+              <p className="mt-1 text-xs text-[var(--ela-muted)]">
+                Tarif indicatif — devis sur demande
+              </p>
               <WhatsAppButton
                 className="mt-4"
                 message={`Bonjour ELA, je suis intéressé par ${title} (id ${id}).`}
@@ -184,9 +187,9 @@ export function DetailShell({
                   ? facilities
                   : [
                       "Assistance conciergerie",
-                      "Réservation flexible",
+                      "Demande sans engagement",
                       "Support WhatsApp",
-                      "Paiement à confirmer",
+                      "Devis personnalisé",
                     ]
                 ).map((f) => (
                   <li key={f} className="text-sm text-[var(--ela-muted)]">
@@ -212,9 +215,16 @@ export function DetailShell({
 
           <aside id="booking" className="lg:sticky lg:top-20 lg:self-start">
             <div className="mb-3 rounded-xl border border-[var(--ela-gold)]/40 bg-[var(--ela-gold-soft)] px-4 py-3 text-sm text-[var(--ela-black)]">
-              Cette prestation est très demandée — réservez vos dates rapidement.
+              Tarif indicatif — envoyez votre demande, l&apos;équipe ELA vous répond avec un devis.
             </div>
-            <BookingWidget serviceType={serviceType} resourceId={id} isDemo={isDemo} />
+            <DemandForm
+              serviceType={serviceType}
+              resourceId={id}
+              isDemo={isDemo}
+              eventTypeDefault={
+                serviceType === "event" ? badge || title : undefined
+              }
+            />
           </aside>
         </div>
       </div>

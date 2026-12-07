@@ -4,11 +4,12 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { clearSession } from "@/lib/auth";
+import { authApi } from "@/services/authApi";
 import { cn } from "@/lib/utils";
 
 const LINKS = [
   { href: "/mon-compte", label: "Profil" },
-  { href: "/mes-reservations", label: "Réservations" },
+  { href: "/mes-reservations", label: "Mes demandes" },
   { href: "/mon-compte/securite", label: "Sécurité" },
 ];
 
@@ -23,10 +24,11 @@ export function AccountNav() {
           key={l.href}
           href={l.href}
           className={cn(
-            "px-3 py-2 text-sm",
-            pathname === l.href
-              ? "bg-[var(--ela-black)] text-[var(--ela-ivory)]"
-              : "text-[var(--ela-muted)] hover:text-[var(--ela-black)]"
+            "rounded-full px-4 py-2 text-sm font-medium transition",
+            pathname === l.href ||
+              (l.href !== "/mon-compte" && pathname.startsWith(`${l.href}/`))
+              ? "bg-[var(--ela-gold)] text-[var(--ela-black)]"
+              : "text-[var(--ela-muted)] hover:bg-[var(--ela-soft)] hover:text-[var(--ela-black)]"
           )}
         >
           {l.label}
@@ -38,6 +40,7 @@ export function AccountNav() {
         size="sm"
         className="ml-auto"
         onClick={() => {
+          authApi.logout();
           clearSession();
           router.push("/connexion");
         }}

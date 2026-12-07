@@ -1,11 +1,12 @@
 import { CatalogPage } from "@/components/catalog/catalog-page";
 import { formatXof } from "@/lib/currency";
+import { formatLocationLabel } from "@/lib/geo";
 import { listVillas } from "@/services/villaApi";
 
 export const metadata = {
   title: "Villas & résidences de luxe",
   description:
-    "Villas premium à Dakar, Saly, Almadies, Ngor et Cap Skirring — sélection ELA Conciergerie.",
+    "Villas premium à Dakar (Almadies, Ngor), Saly, Somone et Cap Skirring — sélection ELA Conciergerie.",
 };
 
 export default async function VillasPage() {
@@ -23,13 +24,13 @@ export default async function VillasPage() {
         breadcrumb: "Villas",
         stats: [
           { value: `${items.length}+`, label: "Résidences" },
-          { value: "6", label: "Destinations" },
+          { value: "4", label: "Zones" },
           { value: "Concierge", label: "Sur place" },
         ],
       }}
       introTitle="Vivre le Sénégal autrement"
       introBody={[
-        "Chaque villa de notre collection allie architecture soignée, services discrets et localisation stratégique — Almadies, Saly, Ngor, Somone ou Cap Skirring.",
+        "Chaque villa allie architecture soignée et localisation stratégique — à Dakar (Almadies, Ngor…), sur la Petite Côte (Saly, Somone) ou à Cap Skirring.",
         "Staff à la demande, chef privé, sécurité 24/7 et coordination complète avec vos transferts et événements : l'expérience ELA commence avant même votre arrivée.",
       ]}
       highlights={[
@@ -40,8 +41,12 @@ export default async function VillasPage() {
       ]}
       resultLabel="villas disponibles"
       searchPlaceholder="Rechercher une villa ou un quartier…"
-      destinations={["Dakar", "Almadies", "Saly", "Ngor", "Somone", "Cap Skirring"]}
+      destinations={["Dakar", "Saly", "Somone", "Cap Skirring"]}
       filterGroups={[
+        {
+          title: "Quartier (Dakar)",
+          options: ["Almadies", "Ngor", "Corniche", "Plateau"],
+        },
         {
           title: "Capacité",
           options: ["2-4 voyageurs", "5-8 voyageurs", "9+ voyageurs"],
@@ -59,9 +64,9 @@ export default async function VillasPage() {
         id: villa.id,
         href: `/villas/${villa.id}`,
         title: villa.title,
-        location: villa.location || "Sénégal",
+        location: formatLocationLabel(villa.location) || "Sénégal",
         subtitle: villa.location
-          ? `${villa.location} · proche des plages`
+          ? `${formatLocationLabel(villa.location)} · proche des plages`
           : "Destination premium",
         detail:
           villa.bedrooms != null && villa.capacity != null

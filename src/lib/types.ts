@@ -135,3 +135,71 @@ export type UiTransfer = {
   description?: string;
   maxPassengers?: number;
 };
+
+export type ContentBlock =
+  | { type: "paragraph"; text: string }
+  | { type: "heading"; text: string }
+  | { type: "image"; src: string; caption?: string; credit?: string }
+  | { type: "video"; youtubeId: string; caption?: string }
+  | { type: "quote"; text: string; attribution?: string };
+
+export type UiNews = {
+  slug: string;
+  title: string;
+  excerpt: string;
+  date: string;
+  category: string;
+  imageUrl: string;
+  imageCaption?: string;
+  author: string;
+  authorRole?: string;
+  readMinutes: number;
+  featured?: boolean;
+  leadVideoYoutubeId?: string;
+  body: ContentBlock[];
+};
+
+export type UiProject = {
+  slug: string;
+  title: string;
+  clientType: string;
+  location: string;
+  services: string[];
+  summary: string;
+  coverUrl: string;
+  coverCaption?: string;
+  gallery: Array<{ src: string; caption?: string }>;
+  videoYoutubeId?: string;
+  year?: string;
+  body: ContentBlock[];
+};
+
+export type CreateDemandePayload = {
+  service_type: ServiceType;
+  resource_id?: number;
+  first_name: string;
+  last_name: string;
+  email: string;
+  phone: string;
+  message?: string;
+  start_at?: string;
+  end_at?: string;
+  with_driver?: boolean;
+  with_chef?: boolean;
+  with_housekeeping?: boolean;
+  event_type?: string;
+  guests?: number;
+  tier?: "standard" | "luxe";
+  from_address?: string;
+  to_address?: string;
+  passengers?: number;
+  luggage?: number;
+};
+
+export type CreateDemandeResponse = {
+  id: number;
+  status: string;
+  service_type: ServiceType | string;
+  customer_id?: number;
+  message?: string;
+};

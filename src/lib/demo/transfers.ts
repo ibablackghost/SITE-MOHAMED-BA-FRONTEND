@@ -39,7 +39,7 @@ export const demoTransfers: UiTransfer[] = [
   },
   {
     id: 9304,
-    title: "DSS → Almadies VIP",
+    title: "DSS → Almadies (Dakar) VIP",
     category: "Aéroport",
     priceFrom: 55000,
     currency: "XOF",
@@ -47,7 +47,8 @@ export const demoTransfers: UiTransfer[] = [
       "https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=1200&q=80",
     vehicleType: "SUV",
     maxPassengers: 4,
-    description: "Transfert VIP aéroport avec eau, Wi-Fi et aide bagages.",
+    description:
+      "Transfert VIP aéroport vers les Almadies à Dakar — eau, Wi-Fi et aide bagages.",
   },
   {
     id: 9305,
@@ -75,7 +76,7 @@ export const demoTransfers: UiTransfer[] = [
   },
   {
     id: 9307,
-    title: "Navette hôtels Plateau",
+    title: "Navette hôtels Plateau (Dakar)",
     category: "Corporate",
     priceFrom: 35000,
     currency: "XOF",
@@ -83,7 +84,8 @@ export const demoTransfers: UiTransfer[] = [
       "https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=1200&q=80",
     vehicleType: "Berline",
     maxPassengers: 3,
-    description: "Transferts courts entre hôtels et centres d'affaires.",
+    description:
+      "Transferts courts entre hôtels et centres d'affaires du Plateau à Dakar.",
   },
   {
     id: 9308,

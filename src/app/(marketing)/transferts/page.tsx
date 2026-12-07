@@ -40,8 +40,12 @@ export default async function TransfertsPage() {
       ]}
       resultLabel="transferts disponibles"
       searchPlaceholder="Rechercher un type de transfert…"
-      destinations={["Aéroport DSS", "Dakar", "Saly", "Almadies"]}
+      destinations={["Aéroport DSS", "Dakar", "Saly", "Petite Côte"]}
       filterGroups={[
+        {
+          title: "Quartier (Dakar)",
+          options: ["Almadies", "Ngor", "Plateau", "Corniche"],
+        },
         {
           title: "Type",
           options: ["Aéroport", "Chauffeur", "Interurbain", "Corporate"],

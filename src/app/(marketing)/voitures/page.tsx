@@ -40,7 +40,7 @@ export default async function VoituresPage() {
       ]}
       resultLabel="véhicules disponibles"
       searchPlaceholder="Rechercher une marque ou un modèle…"
-      destinations={["Dakar", "Saly", "Aéroport DSS", "Almadies"]}
+      destinations={["Dakar", "Saly", "Aéroport DSS", "Petite Côte"]}
       filterGroups={[
         {
           title: "Catégorie",

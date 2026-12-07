@@ -12,7 +12,7 @@ import { authApi } from "@/services/authApi";
 function ConnexionForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const next = searchParams.get("next") || "/mes-reservations";
+  const next = searchParams.get("next") || "/mon-compte";
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
@@ -26,7 +26,7 @@ function ConnexionForm() {
         email: String(fd.get("email")),
         password: String(fd.get("password")),
       });
-      router.replace(next.startsWith("/") ? next : "/mes-reservations");
+      router.replace(next.startsWith("/") ? next : "/mon-compte");
     } catch (err) {
       setError(err instanceof MsApiError ? err.message : "Connexion impossible");
     } finally {
@@ -55,7 +55,7 @@ function ConnexionForm() {
 export default function ConnexionPage() {
   return (
     <>
-      <h1 className="text-3xl">Connexion</h1>
+      <h1 className="text-3xl font-semibold tracking-tight">Connexion</h1>
       <p className="mt-2 text-sm text-[var(--ela-muted)]">
         Accédez à votre espace client ELA.
       </p>

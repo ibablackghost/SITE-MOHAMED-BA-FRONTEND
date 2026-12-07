@@ -1,5 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
+import { SafeImage } from "@/components/shared/safe-image";
 
 type Stat = { label: string; value: string };
 
@@ -23,7 +23,7 @@ export function CatalogHero({
   return (
     <section className="relative isolate overflow-hidden">
       <div className="relative min-h-[420px] sm:min-h-[480px] lg:min-h-[520px]">
-        <Image
+        <SafeImage
           src={image}
           alt={title}
           fill
