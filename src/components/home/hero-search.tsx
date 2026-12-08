@@ -145,7 +145,7 @@ export function HeroSearch() {
             <Divider />
             <Field label="Chauffeur">
               <select
-                className="h-10 w-full bg-transparent text-sm text-[var(--ela-black)] outline-none"
+                className="h-10 w-full bg-transparent text-base text-[var(--ela-black)] outline-none sm:text-sm"
                 value={driver}
                 onChange={(e) => setDriver(e.target.value)}
               >
@@ -160,7 +160,7 @@ export function HeroSearch() {
           <>
             <Field label="Type">
               <select
-                className="h-10 w-full bg-transparent text-sm outline-none"
+                className="h-10 w-full bg-transparent text-base outline-none sm:text-sm"
                 value={eventType}
                 onChange={(e) => setEventType(e.target.value)}
               >

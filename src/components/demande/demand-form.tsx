@@ -334,7 +334,7 @@ export function DemandForm({
           rows={3}
           value={message}
           onChange={(e) => setMessage(e.target.value)}
-          className="flex w-full rounded-lg border border-[var(--ela-border)] bg-white px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ela-gold)]"
+          className="flex w-full rounded-lg border border-[var(--ela-border)] bg-white px-3 py-2 text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ela-gold)] sm:text-sm"
           placeholder="Précisez vos besoins…"
         />
       </div>

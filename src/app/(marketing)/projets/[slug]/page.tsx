@@ -30,14 +30,14 @@ export default async function ProjetDetailPage({ params }: Props) {
 
   return (
     <div className="bg-white">
-      <header className="relative isolate min-h-[52vh] overflow-hidden bg-[var(--ela-black)] text-white">
+      <header className="relative isolate min-h-[70vh] overflow-hidden bg-[var(--ela-black)] text-white sm:min-h-[52vh]">
         <SafeImg
           src={project.coverUrl}
           alt=""
           className="absolute inset-0 h-full w-full object-cover opacity-50"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-black/30" />
-        <div className="container-ela relative flex min-h-[52vh] flex-col justify-end pb-12 pt-28">
+        <div className="container-ela relative flex min-h-[70vh] flex-col justify-end pb-10 pt-24 sm:min-h-[52vh] sm:pb-12 sm:pt-28">
           <Link
             href="/projets"
             className="text-xs font-semibold uppercase tracking-[0.2em] text-white/70 hover:text-white"
@@ -48,7 +48,7 @@ export default async function ProjetDetailPage({ params }: Props) {
             {project.services.join(" · ")}
             {project.year ? ` · ${project.year}` : ""}
           </p>
-          <h1 className="mt-3 max-w-4xl font-serif text-4xl font-semibold leading-tight sm:text-5xl md:text-6xl">
+          <h1 className="mt-3 max-w-4xl font-serif text-[1.85rem] font-semibold leading-tight sm:text-5xl md:text-6xl">
             {project.title}
           </h1>
           <p className="mt-4 max-w-2xl text-base text-white/80 sm:text-lg">
@@ -136,7 +136,7 @@ export default async function ProjetDetailPage({ params }: Props) {
                   <SafeImg
                     src={item.coverUrl}
                     alt=""
-                    className="h-full w-full object-cover transition group-hover:scale-105"
+                    className="h-full w-full object-cover transition md:group-hover:scale-105"
                   />
                 </div>
                 <h3 className="mt-3 font-serif text-lg font-semibold group-hover:underline">

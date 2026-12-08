@@ -243,7 +243,7 @@ export function CatalogResults({
                 <select
                   value={sort}
                   onChange={(e) => setSort(e.target.value as typeof sort)}
-                  className="h-9 appearance-none rounded-lg border border-[var(--ela-border)] bg-[var(--ela-gold-soft)] py-1.5 pl-3 pr-9 text-sm font-medium text-[var(--ela-black)] outline-none"
+                  className="h-11 appearance-none rounded-lg border border-[var(--ela-border)] bg-[var(--ela-gold-soft)] py-1.5 pl-3 pr-9 text-base font-medium text-[var(--ela-black)] outline-none sm:h-9 sm:text-sm"
                 >
                   <option value="top">Meilleures offres</option>
                   {!hidePriceSort ? (

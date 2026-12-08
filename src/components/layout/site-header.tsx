@@ -2,15 +2,8 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import {
-  Sheet,
-  SheetContent,
-  SheetHeader,
-  SheetTitle,
-  SheetTrigger,
-} from "@/components/ui/sheet";
+import { MobileNav } from "@/components/layout/mobile-nav";
 import { cn } from "@/lib/utils";
 
 const NAV = [
@@ -34,7 +27,7 @@ export function SiteHeader() {
         !onHome && "static bg-[var(--ela-black)]"
       )}
     >
-      <div className="container-ela flex h-[80px] items-center justify-between gap-4">
+      <div className="container-ela flex h-[72px] items-center justify-between gap-3 sm:h-[80px] sm:gap-4">
         <Link href="/" className="flex items-center gap-2.5 text-white">
           <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[var(--ela-gold)] text-sm font-bold text-[var(--ela-black)]">
             E
@@ -62,46 +55,26 @@ export function SiteHeader() {
           <div className="hidden items-center gap-1 text-xs text-white/70 xl:flex">
             <span className="font-semibold text-white">FR</span>
             <span>/</span>
-            <button type="button" disabled className="cursor-not-allowed opacity-50" title="Bientôt">
+            <button
+              type="button"
+              disabled
+              className="cursor-not-allowed opacity-50"
+              title="Bientôt"
+            >
               EN
             </button>
           </div>
 
-          <Button asChild variant="solidLight" size="sm" className="hidden md:inline-flex">
+          <Button
+            asChild
+            variant="solidLight"
+            size="sm"
+            className="hidden md:inline-flex"
+          >
             <Link href="/devis">Devenir partenaire</Link>
           </Button>
 
-          <Sheet>
-            <SheetTrigger asChild>
-              <Button
-                variant="ghost"
-                size="icon"
-                className="text-white hover:bg-white/10 lg:hidden"
-                aria-label="Menu"
-              >
-                <Menu className="h-5 w-5" />
-              </Button>
-            </SheetTrigger>
-            <SheetContent side="right" className="bg-white">
-              <SheetHeader>
-                <SheetTitle className="text-[var(--ela-black)]">ELA Conciergerie</SheetTitle>
-              </SheetHeader>
-              <nav className="mt-8 flex flex-col gap-4">
-                {NAV.map((item) => (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    className="text-lg font-medium text-[var(--ela-black)]"
-                  >
-                    {item.label}
-                  </Link>
-                ))}
-                <Button asChild className="mt-2">
-                  <Link href="/devis">Devenir partenaire</Link>
-                </Button>
-              </nav>
-            </SheetContent>
-          </Sheet>
+          <MobileNav items={NAV} />
         </div>
       </div>
     </header>

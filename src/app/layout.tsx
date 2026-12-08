@@ -1,6 +1,12 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Jost, Source_Serif_4 } from "next/font/google";
 import "./globals.css";
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+};
 
 const jost = Jost({
   variable: "--font-jost",
@@ -33,7 +39,7 @@ export default function RootLayout({
       lang="fr"
       className={`${jost.variable} ${sourceSerif.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col bg-white font-sans text-[var(--ela-black)]">
+      <body className="flex min-h-full flex-col overflow-x-hidden bg-white font-sans text-[var(--ela-black)]">
         {children}
       </body>
     </html>

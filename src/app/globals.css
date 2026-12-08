@@ -33,10 +33,59 @@
   font-family: var(--font-serif), "Source Serif 4", Georgia, serif;
 }
 
+html {
+  overflow-x: hidden;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-jost), system-ui, sans-serif;
+  overflow-x: hidden;
+  overscroll-behavior-x: none;
+}
+
+/* Empêche le zoom auto iOS sur focus des champs (< 16px) — !important pour battre Tailwind */
+@media (max-width: 639px) {
+  input,
+  textarea,
+  select,
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  input[type="number"],
+  input[type="password"],
+  input[type="search"],
+  input[type="date"],
+  input[type="datetime-local"] {
+    font-size: 16px !important;
+  }
+}
+
+@keyframes nav-item-in {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes nav-panel-glow {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-nav-item {
+  animation: nav-item-in 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 ::selection {
