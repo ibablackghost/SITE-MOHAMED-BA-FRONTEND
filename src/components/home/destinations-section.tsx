@@ -17,20 +17,6 @@ const DESTINATIONS = [
     href: "/villas?location=Saly",
   },
   {
-    name: "Almadies",
-    meta: "Résidences · Chauffeurs",
-    image:
-      "https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=900&q=80",
-    href: "/villas?location=Almadies",
-  },
-  {
-    name: "Ngor",
-    meta: "Séjours · Transferts",
-    image:
-      "https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=900&q=80",
-    href: "/villas?location=Ngor",
-  },
-  {
     name: "Somone",
     meta: "Villas · Week-ends",
     image:

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { SafeImg } from "@/components/shared/safe-image";
-import { demoProjects } from "@/lib/demo/projects";
+import { listProjects } from "@/services/contentApi";
 
 export const metadata = {
   title: "Projets réalisés",
@@ -8,8 +8,9 @@ export const metadata = {
     "Portfolio ELA : team buildings, mariages, transferts VIP et retreats corporate au Sénégal.",
 };
 
-export default function ProjetsPage() {
-  const [lead, ...rest] = demoProjects;
+export default async function ProjetsPage() {
+  const { items } = await listProjects();
+  const [lead, ...rest] = items;
 
   return (
     <div className="overflow-x-hidden bg-white">

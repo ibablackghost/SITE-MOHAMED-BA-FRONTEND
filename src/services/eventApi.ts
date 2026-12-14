@@ -1,14 +1,11 @@
 import { demoEvents } from "@/lib/demo/events";
+import { mediaList, mediaUrl } from "@/lib/media";
 import { MsApiError, msApi } from "@/lib/ms-api";
 import type { CatalogResult, UiEvent } from "@/lib/types";
 
 function normalizeEvent(raw: unknown): UiEvent {
   const r = (raw ?? {}) as Record<string, unknown>;
-  const images = Array.isArray(r.images)
-    ? r.images.map(String)
-    : Array.isArray(r.gallery)
-      ? r.gallery.map(String)
-      : undefined;
+  const images = mediaList(r.images) ?? mediaList(r.gallery);
   const includes = Array.isArray(r.includes)
     ? r.includes.map(String)
     : undefined;
@@ -19,7 +16,8 @@ function normalizeEvent(raw: unknown): UiEvent {
     category: r.category ? String(r.category) : r.type ? String(r.type) : undefined,
     priceFrom: Number(r.price_from ?? r.price ?? 0) || undefined,
     currency: String(r.currency ?? "XOF"),
-    imageUrl: String(r.image_url ?? r.image ?? r.thumbnail ?? images?.[0] ?? "") || undefined,
+    imageUrl:
+      mediaUrl(r.image_url) ?? mediaUrl(r.image) ?? mediaUrl(r.thumbnail) ?? images?.[0],
     gallery: images,
     description: r.description ? String(r.description) : undefined,
     includes,

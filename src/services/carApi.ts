@@ -1,14 +1,11 @@
 import { demoCars } from "@/lib/demo/cars";
+import { mediaList, mediaUrl } from "@/lib/media";
 import { MsApiError, msApi } from "@/lib/ms-api";
 import type { CatalogResult, UiCar } from "@/lib/types";
 
 function normalizeCar(raw: unknown): UiCar {
   const r = (raw ?? {}) as Record<string, unknown>;
-  const images = Array.isArray(r.images)
-    ? r.images.map(String)
-    : Array.isArray(r.gallery)
-      ? r.gallery.map(String)
-      : undefined;
+  const images = mediaList(r.images) ?? mediaList(r.gallery);
 
   return {
     id: Number(r.id),
@@ -18,12 +15,15 @@ function normalizeCar(raw: unknown): UiCar {
     transmission: r.transmission ? String(r.transmission) : undefined,
     pricePerDay: Number(r.price_per_day ?? r.price ?? r.daily_rate ?? 0),
     currency: String(r.currency ?? "XOF"),
-    imageUrl: String(
-      r.image_url ?? r.image ?? r.thumbnail ?? images?.[0] ?? ""
-    ) || undefined,
+    imageUrl:
+      mediaUrl(r.image_url) ?? mediaUrl(r.image) ?? mediaUrl(r.thumbnail) ?? images?.[0],
     gallery: images,
     withDriverAvailable: Boolean(r.with_driver ?? r.chauffeur ?? true),
     description: r.description ? String(r.description) : undefined,
+    badge: r.badge ? String(r.badge) : undefined,
+    rating: r.rating != null ? Number(r.rating) : undefined,
+    reviews: r.reviews != null ? Number(r.reviews) : undefined,
+    highlight: r.highlight ? String(r.highlight) : undefined,
   };
 }
 
@@ -33,10 +33,7 @@ export async function listCars(page = 1): Promise<CatalogResult<UiCar>> {
     const items = (Array.isArray(data) ? data : []).map(normalizeCar);
     if (items.length === 0) return { items: demoCars, isDemo: true };
     return { items, isDemo: false };
-  } catch (e) {
-    if (e instanceof MsApiError || e instanceof Error) {
-      return { items: demoCars, isDemo: true };
-    }
+  } catch {
     return { items: demoCars, isDemo: true };
   }
 }

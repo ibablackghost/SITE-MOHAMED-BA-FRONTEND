@@ -73,6 +73,7 @@ async function request<T>(
   const res = await fetch(`${API_BASE}${path}`, {
     ...options,
     headers,
+    cache: "no-store",
   });
 
   let json: MsEnvelope<T>;
@@ -98,6 +99,12 @@ export const msApi = {
   health: () => request<{ status: string; version: string }>("/health"),
 
   services: () => request<unknown>("/services"),
+  news: () => request<unknown>("/news"),
+  newsArticle: (slug: string) =>
+    request<unknown>(`/news/${encodeURIComponent(slug)}`),
+  projects: () => request<unknown>("/projects"),
+  project: (slug: string) =>
+    request<unknown>(`/projects/${encodeURIComponent(slug)}`),
 
   register: async (
     payload: {
@@ -154,15 +161,16 @@ export const msApi = {
         throw err;
       }
       const existing = getDemoUser();
-      const demoUser: DemoUser = existing?.email === payload.email
-        ? existing
-        : {
-            id: Math.floor(Date.now() / 1000),
-            email: payload.email,
-            first_name: "Client",
-            last_name: "ELA",
-            phone: "",
-          };
+      const demoUser: DemoUser =
+        existing?.email === payload.email
+          ? existing
+          : {
+              id: Math.floor(Date.now() / 1000),
+              email: payload.email,
+              first_name: "Client",
+              last_name: "ELA",
+              phone: "",
+            };
       saveDemoUser(demoUser);
       const data = buildDemoAuthResponse(demoUser);
       tokenStore.set(data.access_token);
@@ -214,10 +222,11 @@ export const msApi = {
       saveDemoUser(next);
       return buildDemoMeResponse(next);
     }
-    return request<MeResponse>("/me", {
-      method: "PUT",
-      body: JSON.stringify(payload),
-    }, tokenStore);
+    return request<MeResponse>(
+      "/me",
+      { method: "PUT", body: JSON.stringify(payload) },
+      tokenStore
+    );
   },
 
   changePassword: (current_password: string, new_password: string) =>

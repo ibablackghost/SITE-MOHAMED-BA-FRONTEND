@@ -1,14 +1,11 @@
 import { demoVillas } from "@/lib/demo/villas";
+import { mediaList, mediaUrl } from "@/lib/media";
 import { MsApiError, msApi } from "@/lib/ms-api";
 import type { CatalogResult, UiVilla } from "@/lib/types";
 
 function normalizeVilla(raw: unknown): UiVilla {
   const r = (raw ?? {}) as Record<string, unknown>;
-  const images = Array.isArray(r.images)
-    ? r.images.map(String)
-    : Array.isArray(r.gallery)
-      ? r.gallery.map(String)
-      : undefined;
+  const images = mediaList(r.images) ?? mediaList(r.gallery);
   const amenities = Array.isArray(r.amenities)
     ? r.amenities.map(String)
     : undefined;
@@ -21,7 +18,8 @@ function normalizeVilla(raw: unknown): UiVilla {
     capacity: r.capacity != null ? Number(r.capacity) : r.guests != null ? Number(r.guests) : undefined,
     pricePerNight: Number(r.price_per_night ?? r.price ?? r.nightly_rate ?? 0),
     currency: String(r.currency ?? "XOF"),
-    imageUrl: String(r.image_url ?? r.image ?? r.thumbnail ?? images?.[0] ?? "") || undefined,
+    imageUrl:
+      mediaUrl(r.image_url) ?? mediaUrl(r.image) ?? mediaUrl(r.thumbnail) ?? images?.[0],
     gallery: images,
     amenities,
     description: r.description ? String(r.description) : undefined,

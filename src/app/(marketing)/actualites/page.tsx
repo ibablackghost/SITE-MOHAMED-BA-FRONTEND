@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { SafeImg } from "@/components/shared/safe-image";
-import { demoNews, newsCategories } from "@/lib/demo/news";
+import { listNews } from "@/services/contentApi";
 
 export const metadata = {
   title: "Actualités",
@@ -16,8 +16,9 @@ function formatDate(iso: string) {
   });
 }
 
-export default function ActualitesPage() {
-  const sorted = [...demoNews].sort((a, b) => b.date.localeCompare(a.date));
+export default async function ActualitesPage() {
+  const { items, categories: newsCategories } = await listNews();
+  const sorted = [...items].sort((a, b) => b.date.localeCompare(a.date));
   const lead = sorted[0];
   const secondary = sorted.slice(1, 3);
   const rest = sorted.slice(3);

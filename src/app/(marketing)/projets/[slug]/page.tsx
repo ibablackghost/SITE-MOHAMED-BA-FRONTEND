@@ -4,7 +4,8 @@ import { ContentBlocks } from "@/components/content/content-blocks";
 import { VideoEmbed } from "@/components/content/video-embed";
 import { SafeImg } from "@/components/shared/safe-image";
 import { Button } from "@/components/ui/button";
-import { demoProjects, getProjectBySlug } from "@/lib/demo/projects";
+import { demoProjects } from "@/lib/demo/projects";
+import { getProjectArticle, listProjects } from "@/services/contentApi";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -14,7 +15,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
-  const project = getProjectBySlug(slug);
+  const { item: project } = await getProjectArticle(slug);
   return {
     title: project ? project.title : "Projet",
     description: project?.summary,
@@ -23,10 +24,11 @@ export async function generateMetadata({ params }: Props) {
 
 export default async function ProjetDetailPage({ params }: Props) {
   const { slug } = await params;
-  const project = getProjectBySlug(slug);
+  const { item: project } = await getProjectArticle(slug);
   if (!project) notFound();
 
-  const related = demoProjects.filter((p) => p.slug !== project.slug).slice(0, 3);
+  const { items } = await listProjects();
+  const related = items.filter((p) => p.slug !== project.slug).slice(0, 3);
 
   return (
     <div className="bg-white">

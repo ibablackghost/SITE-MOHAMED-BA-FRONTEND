@@ -95,6 +95,10 @@ export type UiCar = {
   gallery?: string[];
   withDriverAvailable?: boolean;
   description?: string;
+  badge?: string;
+  rating?: number;
+  reviews?: number;
+  highlight?: string;
 };
 
 export type UiVilla = {
@@ -109,6 +113,10 @@ export type UiVilla = {
   gallery?: string[];
   amenities?: string[];
   description?: string;
+  badge?: string;
+  rating?: number;
+  reviews?: number;
+  highlight?: string;
 };
 
 export type UiEvent = {
@@ -121,6 +129,11 @@ export type UiEvent = {
   gallery?: string[];
   description?: string;
   includes?: string[];
+  location?: string;
+  badge?: string;
+  rating?: number;
+  reviews?: number;
+  highlight?: string;
 };
 
 export type UiTransfer = {
@@ -134,6 +147,11 @@ export type UiTransfer = {
   vehicleType?: string;
   description?: string;
   maxPassengers?: number;
+  location?: string;
+  badge?: string;
+  rating?: number;
+  reviews?: number;
+  highlight?: string;
 };
 
 export type ContentBlock =

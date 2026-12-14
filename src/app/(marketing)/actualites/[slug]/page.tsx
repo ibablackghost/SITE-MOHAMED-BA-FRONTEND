@@ -3,7 +3,8 @@ import { notFound } from "next/navigation";
 import { ContentBlocks } from "@/components/content/content-blocks";
 import { VideoEmbed } from "@/components/content/video-embed";
 import { SafeImg } from "@/components/shared/safe-image";
-import { demoNews, getNewsBySlug } from "@/lib/demo/news";
+import { demoNews } from "@/lib/demo/news";
+import { getNewsArticle, listNews } from "@/services/contentApi";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -13,7 +14,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
-  const article = getNewsBySlug(slug);
+  const { item: article } = await getNewsArticle(slug);
   return {
     title: article ? article.title : "Actualité",
     description: article?.excerpt,
@@ -31,10 +32,11 @@ function formatDate(iso: string) {
 
 export default async function ActualiteDetailPage({ params }: Props) {
   const { slug } = await params;
-  const article = getNewsBySlug(slug);
+  const { item: article } = await getNewsArticle(slug);
   if (!article) notFound();
 
-  const related = demoNews
+  const { items } = await listNews();
+  const related = items
     .filter((n) => n.slug !== article.slug)
     .filter((n) => n.category === article.category || n.featured)
     .slice(0, 3);

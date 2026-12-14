@@ -3,7 +3,7 @@ const TESTIMONIALS = [
     quote:
       "Prise en charge impeccable dès l'aéroport. Villa, chauffeur, dîner — tout était anticipé.",
     author: "Camille R.",
-    place: "Paris → Almadies",
+    place: "Diamniadio → Dakar",
   },
   {
     quote:
