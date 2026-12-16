@@ -4,6 +4,7 @@ import { DestinationsSection } from "@/components/home/destinations-section";
 import { ExclusiveSelection } from "@/components/home/exclusive-selection";
 import { HeroSearch } from "@/components/home/hero-search";
 import { ServicesSection } from "@/components/home/services-section";
+import { StoriesSection } from "@/components/home/stories-section";
 import { TestimonialsSection } from "@/components/home/testimonials-section";
 
 export default function HomePage() {
@@ -34,6 +35,7 @@ export default function HomePage() {
         </div>
       </section>
 
+      <StoriesSection />
       <DestinationsSection />
       <ServicesSection />
       <ExclusiveSelection />

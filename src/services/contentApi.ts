@@ -108,16 +108,15 @@ function normalizeNews(raw: unknown): UiNews {
 
 function normalizeProject(raw: unknown): UiProject {
   const r = rec(raw);
-  const gallery = Array.isArray(r.gallery)
-    ? r.gallery
-        .map((item) => {
-          const src = mediaUrl(item);
-          if (!src) return null;
-          const caption = str(rec(item).caption) || undefined;
-          return { src, caption };
-        })
-        .filter((item): item is { src: string; caption?: string } => Boolean(item))
-    : [];
+  const gallery: UiProject["gallery"] = [];
+  if (Array.isArray(r.gallery)) {
+    for (const item of r.gallery) {
+      const src = mediaUrl(item);
+      if (!src) continue;
+      const caption = str(rec(item).caption);
+      gallery.push(caption ? { src, caption } : { src });
+    }
+  }
 
   return {
     slug: str(r.slug),
